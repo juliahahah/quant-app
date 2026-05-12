@@ -1,0 +1,70 @@
+{
+  "project": "quant-app",
+  "last_updated": "2026-05-12",
+  "rules": {
+    "single_active_feature": true,
+    "passing_requires_evidence": true,
+    "do_not_skip_verification": true
+  },
+  "status_legend": {
+    "not_started": "Work has not begun.",
+    "in_progress": "The feature is the current active task.",
+    "blocked": "Work cannot continue until a documented blocker is resolved.",
+    "passing": "Required verification has passed and evidence is recorded."
+  },
+  "features": [
+    {
+      "id": "feat-001",
+      "priority": 1,
+      "title": "即時股價抓取",
+      "user_visible_behavior": "程式可以從 API（如 Yahoo Finance 或 Finnhub）抓取股票即時價格並顯示",
+      "status": "not_started",
+      "verification": [
+        "執行 fetch_stock_price.py <股票代碼> 應顯示當前價格",
+        "檢查輸出是否包含股價資訊"
+      ],
+      "evidence": [],
+      "notes": "選擇適合的 API，設定 API key，處理錯誤與逾時"
+    },
+    {
+      "id": "feat-002",
+      "priority": 2,
+      "title": "技術指標計算（MA, RSI, MACD）",
+      "user_visible_behavior": "可以計算移動平均線（MA）、相對強弱指數（RSI）、異同移動平均線（MACD）等技術指標",
+      "status": "not_started",
+      "verification": [
+        "執行 calculate_indicators.py --symbol AAPL --days 30",
+        "檢查輸出是否包含 MA、RSI、MACD 指標值"
+      ],
+      "evidence": [],
+      "notes": "使用 pandas 和 TA-Lib 或自行實作指標計算邏輯"
+    },
+    {
+      "id": "feat-003",
+      "priority": 3,
+      "title": "回測引擎",
+      "user_visible_behavior": "可以指定策略、時間範圍和初始資金，進行歷史數據回測並顯示績效報告",
+      "status": "not_started",
+      "verification": [
+        "執行 backtest_engine.py --strategy ma_crossover --start 2024-01-01 --end 2024-12-31",
+        "檢查輸出是否包含總報酬、最大回撤、勝率等績效指標"
+      ],
+      "evidence": [],
+      "notes": "實作資料載入、策略執行、績效計算、報表產生"
+    },
+    {
+      "id": "feat-004",
+      "priority": 4,
+      "title": "策略訊號通知（透過 Telegram）",
+      "user_visible_behavior": "當策略產生交易訊號時，自動透過 Telegram 發送通知",
+      "status": "not_started",
+      "verification": [
+        "設定策略觸發條件（例如 RSI < 30 或 MA 金叉）",
+        "執行 notify_telegram.py --signal BUY AAPL --price 150.50",
+        "檢查 Telegram 是否收到通知訊息"
+      ],
+      "evidence": [],
+      "notes": "需要 Telegram Bot Token 和 Chat ID，使用 python-telegram-bot 或 requests"
+    }
+  ]
+}
