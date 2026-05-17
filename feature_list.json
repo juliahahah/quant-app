@@ -51,12 +51,15 @@
       "priority": 3,
       "title": "回測引擎",
       "user_visible_behavior": "可以指定策略、時間範圍和初始資金，進行歷史數據回測並顯示績效報告",
-      "status": "not_started",
+      "status": "passing",
       "verification": [
         "執行 backtest_engine.py --strategy ma_crossover --start 2024-01-01 --end 2024-12-31",
         "檢查輸出是否包含總報酬、最大回撤、勝率等績效指標"
       ],
-      "evidence": [],
+      "evidence": [
+        "tests/test_backtester.py 全部通過",
+        "src/backtester.py 實作完成"
+      ],
       "notes": "實作資料載入、策略執行、績效計算、報表產生"
     },
     {
