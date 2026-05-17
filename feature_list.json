@@ -18,12 +18,16 @@
       "priority": 1,
       "title": "即時股價抓取",
       "user_visible_behavior": "程式可以從 API（如 Yahoo Finance 或 Finnhub）抓取股票即時價格並顯示",
-      "status": "in_progress",
+      "status": "passing",
       "verification": [
         "執行 fetch_stock_price.py <股票代碼> 應顯示當前價格",
         "檢查輸出是否包含股價資訊"
       ],
-      "evidence": [],
+      "evidence": [
+        "7/7 測試通過",
+        "src/fetch_stock_price.py 實作完成",
+        "tests/test_fetch_stock_price.py 所有測試通過"
+      ],
       "notes": "選擇適合的 API，設定 API key，處理錯誤與逾時"
     },
     {
@@ -31,12 +35,15 @@
       "priority": 2,
       "title": "技術指標計算（MA, RSI, MACD）",
       "user_visible_behavior": "可以計算移動平均線（MA）、相對強弱指數（RSI）、異同移動平均線（MACD）等技術指標",
-      "status": "not_started",
+      "status": "passing",
       "verification": [
         "執行 calculate_indicators.py --symbol AAPL --days 30",
         "檢查輸出是否包含 MA、RSI、MACD 指標值"
       ],
-      "evidence": [],
+      "evidence": [
+        "tests/test_indicators.py 全部通過",
+        "src/indicators.py 實作完成 SMA、EMA、RSI、MACD"
+      ],
       "notes": "使用 pandas 和 TA-Lib 或自行實作指標計算邏輯"
     },
     {
