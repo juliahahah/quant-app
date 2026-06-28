@@ -118,13 +118,17 @@
       "priority": 7,
       "title": "更多技術指標（Bollinger 通道、KD/Stochastic、ATR）",
       "user_visible_behavior": "可計算布林通道（上中下軌）、KD 隨機指標、ATR 真實波幅，並可在篩選/回測中使用",
-      "status": "not_started",
+      "status": "passing",
       "verification": [
         "在 src/indicators.py 新增 bollinger_bands、stochastic(KD)、atr 方法",
         "tests/test_indicators.py 新增對應測試且全部通過",
         "python3 -m pytest 全部通過"
       ],
-      "evidence": [],
+      "evidence": [
+        "python3 -m pytest → 31 passed（原 27 + 新增 4 測試）",
+        "src/indicators.py 新增 bollinger_bands / stochastic(KD) / atr，沿用既有 @staticmethod 風格、無新依賴",
+        "tests/test_indicators.py 新增 test_bollinger_bands / test_stochastic / test_stochastic_flat_range / test_atr"
+      ],
       "notes": "沿用既有 TechnicalIndicators 寫法與測試風格；自行實作計算邏輯，不引入新依賴"
     }
   ]

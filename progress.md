@@ -5,8 +5,8 @@
 - Repository root: /home/julia/projects/quant-app
 - Standard startup path: `./init.sh`
 - Standard verification path: `python3 -m pytest`
-- Baseline verification result: 27 passed (2026-06-28)
-- Current highest-priority unfinished feature: feat-007（更多技術指標：Bollinger / KD / ATR）
+- Baseline verification result: 31 passed (2026-06-28)
+- Current highest-priority unfinished feature: 無（backlog 已清空，feat-001~007 全部 passing）
 - Current blocker: none
 
 ## Session Log
@@ -25,3 +25,15 @@
 - Files or artifacts updated: feature_list.json, progress.md
 - Known risk or unresolved issue: feat-007 尚未實作；feat-005/006 部分功能依賴外部服務（FinMind、Ollama 端點），單元測試以 mock 為主
 - Next best step: 實作 feat-007 —— 在 src/indicators.py 新增 bollinger_bands / stochastic(KD) / atr，並於 tests/test_indicators.py 補測試，pytest 全綠後標 passing
+
+### Session 002 — 閉環 loop 第一輪：feat-007
+
+- Date: 2026-06-28
+- Goal: 由 loop 自動實作 feat-007（更多技術指標）
+- Completed: 在 src/indicators.py 新增 bollinger_bands、stochastic(KD)、atr；tests/test_indicators.py 補 4 個測試
+- Verification run: `python3 -m pytest` → 31 passed
+- Evidence captured: feature_list.json feat-007 evidence、本檔基準更新為 31 passed
+- Commits: （本輪結束時提交 feat-007）
+- Files or artifacts updated: src/indicators.py, tests/test_indicators.py, feature_list.json, progress.md
+- Known risk or unresolved issue: 新指標尚未串入 screener/backtester 實際使用（屬後續 feature，非本 feature 範圍）
+- Next best step: backlog 已清空，loop 停止；等待使用者提供新 feature

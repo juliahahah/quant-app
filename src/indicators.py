@@ -108,6 +108,106 @@ class TechnicalIndicators:
         return macd_line, signal_line, histogram
 
     @staticmethod
+    def bollinger_bands(
+        data: List[float],
+        period: int = 20,
+        num_std: float = 2.0
+    ) -> Tuple[pd.Series, pd.Series, pd.Series]:
+        """
+        布林通道 (Bollinger Bands)
+
+        Args:
+            data: 價格序列
+            period: 計算週期（預設 20）
+            num_std: 標準差倍數（預設 2.0）
+
+        Returns:
+            (上軌, 中軌, 下軌) 元組
+        """
+        prices = pd.Series(data)
+
+        middle = prices.rolling(window=period).mean()
+        # 使用母體標準差 (ddof=0)，與通道定義一致
+        std = prices.rolling(window=period).std(ddof=0)
+
+        upper = middle + num_std * std
+        lower = middle - num_std * std
+
+        return upper, middle, lower
+
+    @staticmethod
+    def stochastic(
+        high: List[float],
+        low: List[float],
+        close: List[float],
+        k_period: int = 14,
+        d_period: int = 3
+    ) -> Tuple[pd.Series, pd.Series]:
+        """
+        KD 隨機指標 (Stochastic Oscillator)
+
+        Args:
+            high: 最高價序列
+            low: 最低價序列
+            close: 收盤價序列
+            k_period: %K 週期（預設 14）
+            d_period: %D 週期（預設 3）
+
+        Returns:
+            (%K, %D) 元組
+        """
+        high_s = pd.Series(high)
+        low_s = pd.Series(low)
+        close_s = pd.Series(close)
+
+        lowest_low = low_s.rolling(window=k_period).min()
+        highest_high = high_s.rolling(window=k_period).max()
+
+        # %K = (收盤 - 區間最低) / (區間最高 - 區間最低) * 100
+        denom = highest_high - lowest_low
+        percent_k = (close_s - lowest_low) / denom * 100
+        # 區間無波動（最高=最低）時避免除以零，定義為 0
+        percent_k = percent_k.where(denom != 0, 0.0)
+
+        percent_d = percent_k.rolling(window=d_period).mean()
+
+        return percent_k, percent_d
+
+    @staticmethod
+    def atr(
+        high: List[float],
+        low: List[float],
+        close: List[float],
+        period: int = 14
+    ) -> pd.Series:
+        """
+        平均真實波幅 (Average True Range, ATR)
+
+        Args:
+            high: 最高價序列
+            low: 最低價序列
+            close: 收盤價序列
+            period: 計算週期（預設 14）
+
+        Returns:
+            ATR 數列
+        """
+        high_s = pd.Series(high)
+        low_s = pd.Series(low)
+        close_s = pd.Series(close)
+
+        prev_close = close_s.shift(1)
+
+        # 真實波幅 = max(當日高低差, |高-昨收|, |低-昨收|)
+        tr = pd.concat([
+            high_s - low_s,
+            (high_s - prev_close).abs(),
+            (low_s - prev_close).abs(),
+        ], axis=1).max(axis=1)
+
+        return tr.rolling(window=period).mean()
+
+    @staticmethod
     def calculate_all(
         data: List[float],
         sma_period: int = 20,
