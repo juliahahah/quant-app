@@ -6,7 +6,7 @@
 - Standard startup path: `./init.sh`
 - Standard verification path: `python3 -m pytest`
 - Baseline verification result: 35 passed (2026-06-28)
-- Current highest-priority unfinished feature: 無（backlog 已清空，feat-001~008 全部 passing）
+- Current highest-priority unfinished feature: feat-009（投資組合回測），其次 feat-010（CLI 統一入口）
 - Current blocker: none
 
 ## Session Log

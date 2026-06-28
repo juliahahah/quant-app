@@ -150,6 +150,36 @@
         "Checker verdict: PASS_WITH_CONCERNS → 修正後達 PASS"
       ],
       "notes": "純函數、吃報酬率序列；不引入新依賴；risk_metrics 成為風險指標單一真相來源，backtester.py 改為呼叫它"
+    },
+    {
+      "id": "feat-009",
+      "priority": 9,
+      "title": "投資組合回測（多檔權重配置）",
+      "user_visible_behavior": "可指定多檔標的與權重，由各標的報酬率序列計算組合的加權報酬曲線與績效（總報酬、年化波動率、Sharpe、最大回撤）",
+      "status": "not_started",
+      "verification": [
+        "新增 src/portfolio.py，提供 portfolio_returns(weights, returns_by_asset) 與 portfolio_performance() 函數",
+        "績效計算重用 src/risk_metrics.py（不可重複實作）",
+        "tests/test_portfolio.py 新增對應測試且全部通過",
+        "python3 -m pytest 全部通過"
+      ],
+      "evidence": [],
+      "notes": "純計算、不依賴外部服務或網路；權重需驗證加總為 1（或自動正規化）；績效一律呼叫 risk_metrics，避免重複定義"
+    },
+    {
+      "id": "feat-010",
+      "priority": 10,
+      "title": "CLI 統一入口",
+      "user_visible_behavior": "提供單一命令列入口，可用子命令呼叫既有功能（如 indicators / risk / backtest），不需各自執行散落的腳本",
+      "status": "not_started",
+      "verification": [
+        "新增 src/cli.py，使用標準庫 argparse 提供子命令",
+        "至少串接 indicators 與 risk_metrics 兩個子命令並可印出結果",
+        "tests/test_cli.py 以 argparse 解析與子命令分派為主進行測試且全部通過",
+        "python3 -m pytest 全部通過"
+      ],
+      "evidence": [],
+      "notes": "只用標準庫 argparse，不引入新依賴；子命令邏輯一律呼叫既有 src 模組，CLI 只做參數解析與輸出"
     }
   ]
 }
