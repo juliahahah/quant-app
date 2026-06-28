@@ -130,6 +130,26 @@
         "tests/test_indicators.py 新增 test_bollinger_bands / test_stochastic / test_stochastic_flat_range / test_atr"
       ],
       "notes": "沿用既有 TechnicalIndicators 寫法與測試風格；自行實作計算邏輯，不引入新依賴"
+    },
+    {
+      "id": "feat-008",
+      "priority": 8,
+      "title": "風險指標模組（Sharpe / Sortino / 最大回撤 / 年化波動率）",
+      "user_visible_behavior": "可由報酬率序列計算 Sharpe、Sortino、最大回撤、年化波動率，作為可重用的風險評估工具",
+      "status": "passing",
+      "verification": [
+        "新增 src/risk_metrics.py，提供 sharpe_ratio / sortino_ratio / max_drawdown / annualized_volatility 函數",
+        "tests/test_risk_metrics.py 新增對應測試且全部通過",
+        "python3 -m pytest 全部通過"
+      ],
+      "evidence": [
+        "python3 -m pytest → 35 passed（原 31 + 新增 4 測試）",
+        "src/risk_metrics.py 新增四個純函數，無新依賴",
+        "tests/test_risk_metrics.py 以手算對照值驗證（非弱斷言）",
+        "獨立 Checker 審查發現 Sharpe 的 ddof 與 backtester 不一致（差約 10%）；已採其建議方案 2 修正：backtester 改呼叫 risk_metrics，統一 ddof=1，消除重複定義",
+        "Checker verdict: PASS_WITH_CONCERNS → 修正後達 PASS"
+      ],
+      "notes": "純函數、吃報酬率序列；不引入新依賴；risk_metrics 成為風險指標單一真相來源，backtester.py 改為呼叫它"
     }
   ]
 }

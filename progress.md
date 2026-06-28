@@ -5,8 +5,8 @@
 - Repository root: /home/julia/projects/quant-app
 - Standard startup path: `./init.sh`
 - Standard verification path: `python3 -m pytest`
-- Baseline verification result: 31 passed (2026-06-28)
-- Current highest-priority unfinished feature: 無（backlog 已清空，feat-001~007 全部 passing）
+- Baseline verification result: 35 passed (2026-06-28)
+- Current highest-priority unfinished feature: 無（backlog 已清空，feat-001~008 全部 passing）
 - Current blocker: none
 
 ## Session Log
@@ -37,3 +37,19 @@
 - Files or artifacts updated: src/indicators.py, tests/test_indicators.py, feature_list.json, progress.md
 - Known risk or unresolved issue: 新指標尚未串入 screener/backtester 實際使用（屬後續 feature，非本 feature 範圍）
 - Next best step: backlog 已清空，loop 停止；等待使用者提供新 feature
+
+### Session 003 — 閉環第二輪：feat-008 + 獨立 Checker
+
+- Date: 2026-06-28
+- Goal: 實作 feat-008（風險指標），並首次導入「獨立 Checker agent」分離球員與裁判
+- Completed:
+  - 新增 src/risk_metrics.py（sharpe / sortino / max_drawdown / annualized_volatility）
+  - 新增 tests/test_risk_metrics.py（4 測試，手算對照）
+  - 獨立 Checker agent 審查，抓到 Sharpe 的 ddof 與 backtester 不一致（差約 10%）
+  - 依 Checker 建議，將 backtester.py 的 Sharpe/最大回撤改為呼叫 risk_metrics，統一 ddof=1，消除重複
+- Verification run: `python3 -m pytest` → 35 passed
+- Checker verdict: PASS_WITH_CONCERNS → 修正後達 PASS
+- Commits: （本輪結束時提交 feat-008）
+- Files or artifacts updated: src/risk_metrics.py, tests/test_risk_metrics.py, src/backtester.py, feature_list.json, progress.md
+- Known risk or unresolved issue: 無
+- Next best step: 壓力測試 Breaker（故意給會失敗的 feature）；之後談 Trigger 脫離 session

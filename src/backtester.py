@@ -7,6 +7,7 @@ import pandas as pd
 import numpy as np
 from typing import List, Dict, Any
 from src.indicators import TechnicalIndicators
+from src import risk_metrics
 
 
 class Backtester:
@@ -93,17 +94,16 @@ class Backtester:
         """計算回測績效指標"""
         # 總報酬
         total_return = (self.equity_curve[-1] - self.initial_capital) / self.initial_capital * 100
-        
-        # 最大回撤
-        peak = self.equity_curve[0]
-        max_drawdown = 0.0
-        for value in self.equity_curve:
-            if value > peak:
-                peak = value
-            drawdown = (peak - value) / peak * 100
-            if drawdown > max_drawdown:
-                max_drawdown = drawdown
-        
+
+        # 由權益曲線推出每期報酬率序列
+        returns = []
+        for i in range(1, len(self.equity_curve)):
+            returns.append((self.equity_curve[i] - self.equity_curve[i-1]) / self.equity_curve[i-1])
+
+        # 風險指標統一改用 risk_metrics 模組（避免重複定義、ddof 一致）
+        max_drawdown = risk_metrics.max_drawdown(returns)
+        sharpe_ratio = risk_metrics.sharpe_ratio(returns)
+
         # 勝率
         wins = 0
         for i in range(0, len(self.trades), 2):
@@ -113,13 +113,7 @@ class Backtester:
                 if sell_price > buy_price:
                     wins += 1
         win_rate = wins / (len(self.trades) // 2) if len(self.trades) > 0 else 0
-        
-        # 夏普比率（假設無風險利率為0）
-        returns = []
-        for i in range(1, len(self.equity_curve)):
-            returns.append((self.equity_curve[i] - self.equity_curve[i-1]) / self.equity_curve[i-1])
-        sharpe_ratio = np.mean(returns) / np.std(returns) * np.sqrt(252) if np.std(returns) != 0 else 0
-        
+
         return {
             "total_return": total_return,
             "max_drawdown": max_drawdown,
